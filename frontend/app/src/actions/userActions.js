@@ -23,6 +23,7 @@ import {
   USER_UPDATE_PROFILE_FAIL,
 } from "../constants/userConstants";
 import axios from "axios";
+import { API_BASE_URL } from "../constants/api";
 
 // SIGNUP ACTION
 export const signup = (fname, lname, email, password) => async (dispatch) => {
@@ -36,7 +37,7 @@ export const signup = (fname, lname, email, password) => async (dispatch) => {
     };
 
     const { data } = await axios.post(
-      "https://rathod-ecommerce-platform.onrender.com/api/users/register/", // Fixed: added trailing slash at the end
+      `${API_BASE_URL}/users/register/`,
       {
         fname: fname,
         lname: lname,
@@ -85,7 +86,7 @@ export const login = (email, password) => async (dispatch) => {
     };
 
     const { data } = await axios.post(
-      "https://rathod-ecommerce-platform.onrender.com/api/users/login/",
+      `${API_BASE_URL}/users/login/`,
       {
         username: email,
         password: password,
@@ -140,7 +141,7 @@ export const listUsers = () => async (dispatch, getState) => {
       },
     };
 
-    const { data } = await axios.get("/api/users/getallusers/", config);
+    const { data } = await axios.get(`${API_BASE_URL}/users/getallusers/`, config);
 
     dispatch({
       type: USER_LIST_SUCCESS,
@@ -173,7 +174,7 @@ export const deleteUser = (id) => async (dispatch, getState) => {
       },
     };
 
-    const { data } = await axios.delete(`/api/users/delete/${id}/`, config);
+    const { data } = await axios.delete(`${API_BASE_URL}/users/delete/${id}/`, config);
 
     dispatch({
       type: USER_DELETE_SUCCESS,
@@ -207,7 +208,7 @@ export const updateUser = (user) => async (dispatch, getState) => {
     };
 
     const { data } = await axios.put(
-      `/api/users/update/${user._id}/`,
+      `${API_BASE_URL}/users/update/${user._id}/`,
       user,
       config,
     );
@@ -244,7 +245,8 @@ export const getUserDetails = (id) => async (dispatch, getState) => {
       },
     };
 
-    const { data } = await axios.get(`/api/users/${id}/`, config);
+    const profilePath = id === "profile" ? "/users/profile/" : `/users/${id}/`;
+    const { data } = await axios.get(`${API_BASE_URL}${profilePath}`, config);
 
     dispatch({
       type: USER_DETAILS_SUCCESS,
@@ -278,7 +280,7 @@ export const updateUserProfile = (user) => async (dispatch, getState) => {
     };
 
     const { data } = await axios.put(
-      "/api/users/profile/update/",
+      `${API_BASE_URL}/users/profile/update/`,
       user,
       config,
     );

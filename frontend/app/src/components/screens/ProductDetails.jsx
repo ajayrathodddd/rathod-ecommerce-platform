@@ -14,6 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Loader from "../Loader";
 import Message from "../Message";
 import { listProductDetails } from "../../actions/ProductAction";
+import { imageUrl } from "../../constants/api";
 
 function ProductDetails({ params }) {
   const { id } = useParams();
@@ -51,7 +52,7 @@ function ProductDetails({ params }) {
           <Row>
             <Col md={6}>
               <Image
-                src={`https://rathod-ecommerce-platform.onrender.com${product?.image}`}
+                src={imageUrl(product?.image)}
                 alt={product?.name}
                 fluid
               />

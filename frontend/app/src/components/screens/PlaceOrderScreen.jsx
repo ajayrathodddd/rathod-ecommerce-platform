@@ -17,14 +17,12 @@ import Message from "../Message";
 
 import { createOrder } from "../../actions/orderActions";
 import { ORDER_CREATE_RESET } from "../../constants/orderConstants";
+import { imageUrl } from "../../constants/api";
 
 
 // ======================================================
 // BACKEND API URL
 // ======================================================
-
-const API_URL = "https://rathod-ecommerce-platform.onrender.com";
-
 
 function PlaceOrderScreen() {
 
@@ -119,18 +117,7 @@ function PlaceOrderScreen() {
 
   const getImageUrl = (image) => {
 
-    if (!image) {
-      return "";
-    }
-
-    if (
-      image.startsWith("http://") ||
-      image.startsWith("https://")
-    ) {
-      return image;
-    }
-
-    return `${API_URL}${image}`;
+    return imageUrl(image);
   };
 
 

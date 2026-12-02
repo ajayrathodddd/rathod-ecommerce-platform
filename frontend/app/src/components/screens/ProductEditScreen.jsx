@@ -14,11 +14,14 @@ import FormContainer from '../FormContainer'
 import Loader from '../Loader'
 import Message from '../Message'
 import axios from 'axios'
+import { API_BASE_URL } from '../../constants/api'
 
 function ProductEditScreen() {
     const { id } = useParams()
     const navigate = useNavigate()
     const dispatch = useDispatch()
+    const userLogin = useSelector((state) => state.userLogin)
+    const { userInfo } = userLogin || {}
 
     const [name, setName] = useState('')
     const [price, setPrice] = useState(0)
@@ -83,12 +86,12 @@ function ProductEditScreen() {
         try {
             const config = {
                 headers: {
-                    'Content-Type': 'multipart/form-data',
+                    Authorization: `Bearer ${userInfo?.token || userInfo?.access}`,
                 },
             }
 
             const { data } = await axios.post(
-                'https://rathod-ecommerce-platform.onrender.com/api/products/upload/',
+                `${API_BASE_URL}/products/upload/`,
                 formData,
                 config
             )

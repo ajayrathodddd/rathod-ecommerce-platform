@@ -26,6 +26,7 @@ import {
   addToCart,
   removeFromCart,
 } from "../../actions/cartActions";
+import { imageUrl } from "../../constants/api";
 
 
 function CartScreen() {
@@ -185,24 +186,6 @@ function CartScreen() {
   // IMAGE URL
   // ======================================================
 
-  const getImageUrl = (image) => {
-
-    if (!image) {
-      return "";
-    }
-
-    if (
-      image.startsWith("http://") ||
-      image.startsWith("https://")
-    ) {
-
-      return image;
-
-    }
-
-    return `https://rathod-ecommerce-platform.onrender.com${image}`;
-  };
-
 
   // ======================================================
   // PAGE
@@ -272,7 +255,7 @@ function CartScreen() {
                         <Col md={2}>
 
                           <Image
-                            src={getImageUrl(
+                            src={imageUrl(
                               item.image
                             )}
                             alt={item.name}

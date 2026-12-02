@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API_BASE_URL } from "../constants/api";
 import {
   PRODUCT_LIST_FAIL,
   PRODUCT_LIST_SUCCESS,
@@ -22,7 +23,7 @@ import {
 export const listProducts = () => async (dispatch) => {
   try {
     dispatch({ type: PRODUCT_LIST_REQUEST });
-   const { data } = await axios.get("https://rathod-ecommerce-platform.onrender.com/api/products/");
+   const { data } = await axios.get(`${API_BASE_URL}/products/`);
 
     dispatch({
       type: PRODUCT_LIST_SUCCESS,
@@ -43,7 +44,7 @@ export const listProductDetails = (id) => async (dispatch) => {
   try {
     dispatch({ type: PRODUCT_DETAILS_REQUEST });
    const { data } = await axios.get(
-  `https://rathod-ecommerce-platform.onrender.com/api/product/${id}/`
+  `${API_BASE_URL}/product/${id}/`
 );
     dispatch({
       type: PRODUCT_DETAILS_SUCCESS,
@@ -77,7 +78,7 @@ export const createProduct = () => async (dispatch, getState) => {
       },
     };
 
-    const { data } = await axios.post(`/api/products/create/`, {}, config);
+    const { data } = await axios.post(`${API_BASE_URL}/products/create/`, {}, config);
     dispatch({
       type: PRODUCT_CREATE_SUCCESS,
       payload: data,
@@ -110,7 +111,7 @@ export const updateProduct = (product) => async (dispatch, getState) => {
       },
     };
 
-    const { data } = await axios.put(`/api/products/update/${product._id}/`, product, config);
+    const { data } = await axios.put(`${API_BASE_URL}/products/update/${product._id}/`, product, config);
     dispatch({
       type: PRODUCT_UPDATE_SUCCESS,
       payload: data,
@@ -143,7 +144,7 @@ export const deleteProduct = (id) => async (dispatch, getState) => {
       },
     };
 
-    const { data } = await axios.delete(`/api/products/delete/${id}/`, config);
+    const { data } = await axios.delete(`${API_BASE_URL}/products/delete/${id}/`, config);
     dispatch({
       type: PRODUCT_DELETE_SUCCESS,
       payload: data,

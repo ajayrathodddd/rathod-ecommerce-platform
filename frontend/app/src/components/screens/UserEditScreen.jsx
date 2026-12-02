@@ -28,7 +28,7 @@ function UserEditScreen() {
             dispatch({ type: USER_UPDATE_RESET });
             navigate('/admin/userlist');
         } else {
-            if (!user || user._id !== Number(id)) {
+            if (!user || String(user._id) !== String(id)) {
                 dispatch(getUserDetails(id));
             } else {
                 setFname(user.first_name || user.name || '');

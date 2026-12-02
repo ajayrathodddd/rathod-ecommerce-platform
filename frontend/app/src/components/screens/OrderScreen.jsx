@@ -16,6 +16,7 @@ import {
   getOrderDetails,
   deliverOrder,
 } from "../../actions/orderActions";
+import { imageUrl } from "../../constants/api";
 
 function OrderScreen() {
   const { id } = useParams();
@@ -59,17 +60,6 @@ function OrderScreen() {
 
   const deliverHandler = () => {
     dispatch(deliverOrder(order));
-  };
-
-  // Convert backend image path into a working URL
-  const getImageUrl = (image) => {
-    if (!image) return "";
-
-    if (image.startsWith("http")) {
-      return image;
-    }
-
-    return `https://rathod-ecommerce-platform.onrender.com${image}`;
   };
 
   return loading ? (
@@ -173,7 +163,7 @@ function OrderScreen() {
                         {/* Product Image */}
                         <Col md={1}>
                           <Image
-                            src={getImageUrl(item.image)}
+                            src={imageUrl(item.image)}
                             alt={item.name}
                             fluid
                             rounded

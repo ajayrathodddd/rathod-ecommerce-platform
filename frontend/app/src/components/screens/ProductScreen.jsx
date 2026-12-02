@@ -1,6 +1,7 @@
 import React from "react";
 import { Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { imageUrl } from "../../constants/api";
 
 function ProductScreen({ product }) {
   // Fallback to product.id or product._id
@@ -10,7 +11,7 @@ function ProductScreen({ product }) {
     <Card className="my-3 p-3 rounded h-100">
       <Link to={productId ? `/product/${productId}` : "#"}>
         <Card.Img
-          src={`https://rathod-ecommerce-platform.onrender.com${product?.image}`}
+          src={imageUrl(product?.image)}
           variant="top"
         />
       </Link>

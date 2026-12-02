@@ -8,6 +8,7 @@ import {
 } from "../constants/cartConstants";
 
 import axios from "axios";
+import { API_BASE_URL } from "../constants/api";
 
 
 // ======================================================
@@ -19,7 +20,7 @@ export const addToCart = (id, qty) => async (dispatch, getState) => {
     try {
 
         const { data } = await axios.get(
-            `https://rathod-ecommerce-platform.onrender.com/api/product/${id}/`
+            `${API_BASE_URL}/product/${id}/`
         );
 
         dispatch({

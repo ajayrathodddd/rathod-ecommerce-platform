@@ -22,8 +22,7 @@ import {
 
 import axios from "axios";
 import { CART_CLEAR_ITEMS } from "../constants/cartConstants";
-
-const API_URL = "https://rathod-ecommerce-platform.onrender.com";
+import { API_BASE_URL } from "../constants/api";
 
 
 // ======================================================
@@ -53,17 +52,11 @@ export const createOrder = (order) => async (dispatch, getState) => {
       },
     };
 
-    console.log("Sending order to backend:");
-    console.log(order);
-
     const { data } = await axios.post(
-      `${API_URL}/api/orders/add/`,
+      `${API_BASE_URL}/orders/add/`,
       order,
       config
     );
-
-    console.log("Order created successfully:");
-    console.log(data);
 
     dispatch({
       type: ORDER_CREATE_SUCCESS,
@@ -77,16 +70,6 @@ export const createOrder = (order) => async (dispatch, getState) => {
     localStorage.removeItem("cartItems");
 
   } catch (error) {
-
-    console.error(
-      "CREATE ORDER ERROR:",
-      error
-    );
-
-    console.error(
-      "Backend response:",
-      error.response?.data
-    );
 
     let errorMessage =
       "Unable to create order.";
@@ -159,7 +142,7 @@ export const getOrderDetails =
       };
 
       const { data } = await axios.get(
-        `${API_URL}/api/orders/${id}/`,
+        `${API_BASE_URL}/orders/${id}/`,
         config
       );
 
@@ -218,7 +201,7 @@ export const deliverOrder =
       };
 
       const { data } = await axios.put(
-        `${API_URL}/api/orders/${order._id}/deliver/`,
+        `${API_BASE_URL}/orders/${order._id}/deliver/`,
         {},
         config
       );
@@ -278,7 +261,7 @@ export const listOrders =
       };
 
       const { data } = await axios.get(
-        `${API_URL}/api/orders/`,
+        `${API_BASE_URL}/orders/`,
         config
       );
 
@@ -337,7 +320,7 @@ export const listMyOrders =
       };
 
       const { data } = await axios.get(
-        `${API_URL}/api/orders/myorders/`,
+        `${API_BASE_URL}/orders/myorders/`,
         config
       );
 

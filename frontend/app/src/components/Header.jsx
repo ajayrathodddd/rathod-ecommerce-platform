@@ -1,53 +1,63 @@
+
 import React from "react";
 import { Navbar, Container, Nav, NavDropdown } from "react-bootstrap";
 import { LinkContainer } from "react-router-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { logout } from "../actions/userActions";
 
 function Header() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  const userLogin = useSelector((state) => state.userLogin);
-  const { userInfo } = userLogin || {};
+  const userInfo = useSelector(
+    (state) => state.userLogin?.userInfo
+  );
 
   const logoutHandler = () => {
     dispatch(logout());
+    navigate("/login", { replace: true });
   };
 
   return (
     <header>
       <Navbar bg="dark" variant="dark" expand="lg" collapseOnSelect>
         <Container>
-          <LinkContainer to="/">
+          <LinkContainer to={userInfo ? "/home" : "/login"}>
             <Navbar.Brand>Ecommerce Rathod Shop</Navbar.Brand>
           </LinkContainer>
 
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
+
           <Navbar.Collapse id="basic-navbar-nav">
-            <Nav className="me-auto">
-              <LinkContainer to="/">
-                <Nav.Link>Home</Nav.Link>
-              </LinkContainer>
+            {userInfo && (
+              <Nav className="me-auto">
+                <LinkContainer to="/home">
+                  <Nav.Link>Home</Nav.Link>
+                </LinkContainer>
 
-              <LinkContainer to="/cart">
-                <Nav.Link>Cart</Nav.Link>
-              </LinkContainer>
+                <LinkContainer to="/cart">
+                  <Nav.Link>Cart</Nav.Link>
+                </LinkContainer>
 
-              <LinkContainer to="/checkout">
-                <Nav.Link>Checkout</Nav.Link>
-              </LinkContainer>
-            </Nav>
+                <LinkContainer to="/checkout">
+                  <Nav.Link>Checkout</Nav.Link>
+                </LinkContainer>
+              </Nav>
+            )}
 
             <Nav className="ms-auto">
-              {/* User Dropdown */}
               {userInfo ? (
                 <NavDropdown
-                  title={`Welcome ${userInfo.first_name || userInfo.name || "User"}`}
+                  title={`Welcome ${
+                    userInfo.first_name || userInfo.name || "User"
+                  }`}
                   id="username"
                 >
                   <LinkContainer to="/profile">
                     <NavDropdown.Item>Profile</NavDropdown.Item>
                   </LinkContainer>
+
                   <NavDropdown.Item onClick={logoutHandler}>
                     Logout
                   </NavDropdown.Item>
@@ -57,21 +67,23 @@ function Header() {
                   <LinkContainer to="/signup">
                     <Nav.Link>Signup</Nav.Link>
                   </LinkContainer>
+
                   <LinkContainer to="/login">
                     <Nav.Link>Login</Nav.Link>
                   </LinkContainer>
                 </>
               )}
 
-              {/* Admin Dropdown - Checks isAdmin boolean directly */}
-              {userInfo && userInfo.isAdmin && (
+              {userInfo?.isAdmin && (
                 <NavDropdown title="Admin" id="adminmenu">
                   <LinkContainer to="/admin/userlist">
                     <NavDropdown.Item>Users</NavDropdown.Item>
                   </LinkContainer>
-                  <LinkContainer to="/admin/productlist">
+
+                  <LinkContainer to="/admin/productList">
                     <NavDropdown.Item>Products</NavDropdown.Item>
                   </LinkContainer>
+
                   <LinkContainer to="/admin/orderlist">
                     <NavDropdown.Item>Orders</NavDropdown.Item>
                   </LinkContainer>
