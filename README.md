@@ -1,148 +1,239 @@
-# Rathod E-Commerce Platform
+# 🛒 Rathod E-Commerce Platform
 
-A full-stack e-commerce web application with its existing React frontend and a new Express/MongoDB backend migration. The original Django backend and SQLite database are retained in `backend/` until migration and deployment verification are complete.
+A full-stack **MERN Stack E-Commerce Web Application** built with MongoDB, Express.js, React.js, and Node.js. The platform provides a complete online shopping experience with user authentication, product management, shopping cart, checkout, Cash on Delivery (COD), and order management.
 
-## 🚀 Overview
+## 🚀 Live Demo
 
-The existing React/Redux application remains in `frontend/app/`. A Node.js/Express backend targeting MongoDB is being added in `server/`; the Django/SQLite implementation remains intact in `backend/` for rollback and data export.
-
-The target architecture keeps React/Redux for the user interface and uses Express/Mongoose for API and database operations. Django remains available only as the original backend during the migration.
+- **Frontend:** https://rathod-ecommerce-frontend.onrender.com
+- **Backend API:** https://rathod-ecommerce-api.onrender.com
+- **GitHub Repository:** https://github.com/ajayrathodddd/rathod-ecommerce-platform
 
 ## ✨ Features
 
-### 🛍️ Shopping
+### 🛍️ Shopping Experience
+- Browse and explore available products.
+- View detailed product information.
+- Add products to the shopping cart.
+- Update product quantities.
+- Remove products from the cart.
+- View subtotal, shipping charges, tax, and total price.
+- Responsive shopping interface.
 
-- Browse products
-- View product details
-- Add products to cart
-- Update product quantities
-- Remove products from cart
-- View cart summary
-- Checkout workflow
-
-### 👤 User Features
-
-- User registration
-- User login
-- User profile
-- Authentication
-- Order history
+### 👤 User Authentication
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- User profile management.
+- Protected routes and authorization.
+- User order history.
 
 ### 📦 Order Management
+- Create and place customer orders.
+- Cash on Delivery (COD) payment method.
+- Shipping address management.
+- Order details and order history.
+- Order status management.
 
-- Create orders
-- View order details
-- Track order status
-- Manage customer orders
+### 🛠️ Product Management
+- Product listing and details.
+- Product categories.
+- Product image uploads.
+- Product inventory management.
+- Product information management.
 
-### 🔎 Product Management
+### 🧑‍💼 Admin Dashboard
+- Manage products.
+- Manage customer orders.
+- Manage users.
+- Update order status.
+- Manage product inventory.
 
-- Product listing
-- Product details
-- Product categories
-- Product information management
-- Product inventory management
-
-### 🧑‍💼 Admin Features
-
-- Manage products
-- Manage orders
-- Manage users
-- Manage inventory
-
-## 🛠️ Technology Stack
+## 🧰 Technology Stack
 
 ### Frontend
-
 - React.js
 - JavaScript
-- React Router
 - Redux
 - Redux Thunk
+- React Router
 - React Bootstrap
 - Axios
 - HTML5
 - CSS3
 
-### MERN backend (migration target)
+### Backend
+- Node.js
+- Express.js
+- RESTful APIs
+- JWT Authentication
+- bcryptjs
+- Multer
 
-- Node.js and Express
-- MongoDB and Mongoose
-- JWT authentication and bcryptjs password hashing
-- Multer image uploads
+### Database
+- MongoDB
+- Mongoose
+- MongoDB Atlas
 
-### Original Backend (retained)
-
-- Python
-- Django
-- REST APIs
-
-### Original Database (retained)
-
-- SQLite
-
-### Development Tools
-
+### Deployment & Development Tools
+- Render
 - Git
 - GitHub
 - Visual Studio Code
 - Postman
 
-## Project architecture and migration status
+## 🏗️ MERN Stack Architecture
+
+This application follows the MERN architecture:
+
+- **MongoDB:** Stores users, products, reviews, and orders.
+- **Express.js:** Handles backend APIs, authentication, and business logic.
+- **React.js:** Provides the interactive frontend shopping interface.
+- **Node.js:** Runs the backend server and API services.
 
 ```text
-Rathod E-Commerce Platform
-├── frontend/app/   Existing React/Redux storefront
-├── server/         New Express/Mongoose backend
-└── backend/        Retained Django backend and SQLite data
+Rathod-Ecommerce-Platform/
+│
+├── frontend/
+│   └── app/
+│       ├── public/
+│       ├── src/
+│       │   ├── components/
+│       │   ├── screens/
+│       │   ├── actions/
+│       │   ├── reducers/
+│       │   └── constants/
+│       └── package.json
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── scripts/
+│   ├── uploads/
+│   ├── server.js
+│   └── package.json
+│
+├── backend/
+│   └── Original Django backend (migration backup)
+│
+└── README.md
 ```
 
-The current UI provides accounts/JWT login, product listing/details, a browser-persisted cart, COD checkout, order history, product image upload, and admin product/user/order screens. Wishlist and online payments are not present in the existing code and were not added. The new API retains the existing `/api/...` route paths and serializes `_id`, `first_name`, `last_name`, and `isAdmin` fields expected by the React app.
+## ⚙️ Installation and Setup
 
-The backend has Mongoose models for users, products, reviews, and orders. Order items and shipping details are embedded in MongoDB orders; legacy IDs and relationships are carried through the migration. Django PBKDF2 hashes remain verifiable and are upgraded to bcryptjs hashes on successful login.
+### 1. Clone the Repository
 
-## Run locally
-
-1. Start a local MongoDB service or create an Atlas database.
-2. From repository root, copy `server/.env.example` to `server/.env`. Set `MONGODB_URI` and a private `JWT_SECRET`.
-3. In PowerShell:
-
-   ```powershell
-   Set-Location .\server
-   npm.cmd install
-   npm.cmd run dev
-   ```
-
-   The API listens on `http://localhost:5000`; `GET /health` reports its MongoDB connection state.
-4. In a separate PowerShell window:
-
-   ```powershell
-   Set-Location .\frontend\app
-   Copy-Item .\.env.example .\.env
-   npm.cmd start
-   ```
-
-This frontend uses Create React App, so its build-time URL variable is `REACT_APP_API_URL` (Vite's `VITE_API_URL` is not read by this existing build setup). The UI/design is unchanged.
-
-## Migrate SQLite data
-
-Keep the original `backend/ecommerce/project/db.sqlite3` unchanged and take a backup before migration. Export only the application tables to a private JSON file; it contains personal data and password hashes, so never commit it:
-
-```powershell
-& .\backend\myenv\Scripts\python.exe .\server\scripts\export_sqlite.py `
-  --database .\backend\ecommerce\project\db.sqlite3 `
-  --output .\server\migration-data.json
-Copy-Item .\backend\ecommerce\project\static\images\* .\server\uploads\ -Recurse -Force
-Set-Location .\server
-node .\scripts\import-sqlite.js .\migration-data.json
+```bash
+git clone https://github.com/ajayrathodddd/rathod-ecommerce-platform.git
+cd rathod-ecommerce-platform
 ```
 
-Set `MONGODB_URI` in `server/.env` before the import. The importer upserts users, products, reviews, and orders by their original Django primary keys, retaining those IDs in API output. It does not delete SQLite or MongoDB records. Check imported counts and image links before switching traffic; securely delete the private export only after confirming the migration.
+### 2. Backend Setup
 
-## Deployment
+```bash
+cd server
+npm install
+```
 
-- **MongoDB Atlas:** configure a database user and network access, and place the connection URI only in Render's `MONGODB_URI` secret.
-- **Render:** root directory `server`; build `npm install`; start `npm start`. Configure `NODE_ENV=production`, `MONGODB_URI`, a strong private `JWT_SECRET`, `JWT_EXPIRES_IN`, and `FRONTEND_URL` as the exact Vercel origin. Use a persistent disk mounted at `server/uploads` if uploaded images must survive restarts.
-- **Vercel:** root directory `frontend/app`; build `npm run build`; output `build`; set `REACT_APP_API_URL` to the Render API origin.
+Create a `.env` file inside the `server` directory:
 
-This session cannot access Render, Vercel, or MongoDB Atlas credentials. Deployment and live end-to-end workflows therefore remain unverified; keep Django/SQLite until those checks pass.
+```env
+NODE_ENV=development
+PORT=5000
+MONGODB_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_private_jwt_secret
+JWT_EXPIRES_IN=5d
+FRONTEND_URL=http://localhost:3000
+MAX_UPLOAD_SIZE_MB=5
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+Backend URL:
+
+```text
+http://localhost:5000
+```
+
+Health check:
+
+```text
+http://localhost:5000/health
+```
+
+### 3. Frontend Setup
+
+Open a new terminal:
+
+```bash
+cd frontend/app
+npm install
+```
+
+Create a `.env` file:
+
+```env
+REACT_APP_API_URL=http://localhost:5000
+```
+
+Start the React frontend:
+
+```bash
+npm start
+```
+
+Frontend URL:
+
+```text
+http://localhost:3000
+```
+
+## ☁️ Deployment
+
+The application is deployed using Render and MongoDB Atlas.
+
+- **Frontend:** React application hosted on Render Static Site.
+- **Backend:** Node.js and Express API hosted on Render Web Service.
+- **Database:** MongoDB Atlas cloud database.
+
+Production environment variables are configured separately in Render.
+
+## 🔐 Security
+
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- Protected API routes.
+- Role-based admin authorization.
+- Environment variables for sensitive configuration.
+- MongoDB database integration.
+
+## 🚧 Future Improvements
+
+- Online payment gateway integration.
+- Wishlist functionality.
+- Product search and advanced filtering.
+- Product reviews and ratings.
+- Email notifications.
+- Enhanced analytics dashboard.
+
+## 👨‍💻 Developer
+
+**Ajay Rathod**
+
+Computer Science Engineering Student | Full-Stack Developer
+
+- GitHub: https://github.com/ajayrathodddd
+- LinkedIn: https://linkedin.com/in/ajay-rathod-b64467413/
+- Portfolio: https://ajay-rathod-portfolio-341e.vercel.app/
+
+---
+
+⭐ If you like this project, consider giving the repository a star!
+
+**Built with ❤️ using the MERN Stack.**
